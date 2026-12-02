@@ -1,0 +1,166 @@
+[
+  {
+    "approved_at": "2026-01-01T00:00:00+00:00",
+    "approved_by": "scripted-client",
+    "model_digest": "",
+    "model_family": "fake",
+    "prompt_hash": "",
+    "schema_ver": 1,
+    "task_id": "search_retry",
+    "tolerance": {
+      "expected_error_path": [
+        "search_unavailable",
+        "flaky_search"
+      ],
+      "floor_mean": 0.0,
+      "floor_n": 10,
+      "floor_p95": 0.0,
+      "latency_max_ms": null,
+      "margin": 0.05,
+      "matchers": {
+        "flaky_search.query": {
+          "type": "ignore"
+        }
+      },
+      "max_calls": 3,
+      "max_tokens": 113,
+      "required_tools": [
+        "flaky_search"
+      ],
+      "stable_orderings": [],
+      "threshold": 0.05,
+      "volatile_fields": []
+    },
+    "tool_schema_hash": "",
+    "trace": {
+      "final": "The GenAI conventions are still in development.",
+      "status": "ok",
+      "steps": [
+        {
+          "args": {
+            "query": "otel semantic conventions"
+          },
+          "error_type": "search_unavailable",
+          "group": 0,
+          "latency_ms": 50,
+          "status": "error",
+          "tokens": 30,
+          "tool": "flaky_search"
+        },
+        {
+          "args": {
+            "query": "otel genai conventions"
+          },
+          "error_type": null,
+          "group": 1,
+          "latency_ms": 50,
+          "status": "ok",
+          "tokens": 30,
+          "tool": "flaky_search"
+        }
+      ],
+      "total_tokens": 90
+    }
+  },
+  {
+    "approved_at": "2026-01-01T00:00:00+00:00",
+    "approved_by": "scripted-client",
+    "model_digest": "",
+    "model_family": "fake",
+    "prompt_hash": "",
+    "schema_ver": 1,
+    "task_id": "weather_paris",
+    "tolerance": {
+      "expected_error_path": null,
+      "floor_mean": 0.0,
+      "floor_n": 10,
+      "floor_p95": 0.0,
+      "latency_max_ms": null,
+      "margin": 0.05,
+      "matchers": {},
+      "max_calls": 2,
+      "max_tokens": 75,
+      "required_tools": [
+        "get_weather"
+      ],
+      "stable_orderings": [],
+      "threshold": 0.05,
+      "volatile_fields": []
+    },
+    "tool_schema_hash": "",
+    "trace": {
+      "final": "It is 18C and cloudy in Paris.",
+      "status": "ok",
+      "steps": [
+        {
+          "args": {
+            "city": "Paris"
+          },
+          "error_type": null,
+          "group": 0,
+          "latency_ms": 50,
+          "status": "ok",
+          "tokens": 30,
+          "tool": "get_weather"
+        }
+      ],
+      "total_tokens": 60
+    }
+  },
+  {
+    "approved_at": "2026-01-01T00:00:00+00:00",
+    "approved_by": "scripted-client",
+    "model_digest": "",
+    "model_family": "fake",
+    "prompt_hash": "",
+    "schema_ver": 1,
+    "task_id": "weather_two",
+    "tolerance": {
+      "expected_error_path": null,
+      "floor_mean": 0.0,
+      "floor_n": 10,
+      "floor_p95": 0.0,
+      "latency_max_ms": null,
+      "margin": 0.05,
+      "matchers": {},
+      "max_calls": 3,
+      "max_tokens": 75,
+      "required_tools": [
+        "get_weather"
+      ],
+      "stable_orderings": [],
+      "threshold": 0.05,
+      "volatile_fields": []
+    },
+    "tool_schema_hash": "",
+    "trace": {
+      "final": "Paris is 18C and cloudy; Tokyo is 24C and clear.",
+      "status": "ok",
+      "steps": [
+        {
+          "args": {
+            "city": "Paris"
+          },
+          "error_type": null,
+          "group": 0,
+          "latency_ms": 50,
+          "status": "ok",
+          "tokens": 30,
+          "tool": "get_weather"
+        },
+        {
+          "args": {
+            "city": "Tokyo"
+          },
+          "error_type": null,
+          "group": 0,
+          "latency_ms": 50,
+          "status": "ok",
+          "tokens": 30,
+          "tool": "get_weather"
+        }
+      ],
+      "total_tokens": 60
+    }
+  }
+]

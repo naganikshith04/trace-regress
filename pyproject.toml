@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trace-regress"
+version = "0.1.0"
+description = "A pytest plugin that catches regressions in a local LLM agent by diffing its tool-call traces against approved golden runs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "ollama==0.6.4",
+    "opentelemetry-api==1.45.3",
+    "opentelemetry-sdk==1.45.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+trace-regress = "trace_regress.cli:console_main"
+
+[project.entry-points.pytest11]
+trace_regress = "trace_regress.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: needs a running local Ollama (skipped unless TRACE_REGRESS_LIVE=1)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
