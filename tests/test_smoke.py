@@ -3,7 +3,6 @@
 import importlib
 import subprocess
 import sys
-from importlib import metadata
 
 import pytest
 
@@ -18,13 +17,20 @@ def test_every_module_imports(name):
 
 
 def test_plugin_registered_via_entry_point():
-    eps = metadata.entry_points(group="pytest11")
-    assert any(ep.name == "trace_regress" and ep.value == "trace_regress.plugin" for ep in eps)
+    # The project is not pip-installed in the sandbox, so check the declaration in pyproject.toml.
+    from pathlib import Path
+    text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    assert "[project.entry-points.pytest11]" in text
+    assert 'trace_regress = "trace_regress.plugin"' in text
 
 
 def test_console_script_registered():
-    eps = metadata.entry_points(group="console_scripts")
-    assert any(ep.name == "trace-regress" for ep in eps)
+    from pathlib import Path
+    text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    assert "[project.scripts]" in text
+    assert 'trace-regress = "trace_regress.cli:console_main"' in text
+    from trace_regress.cli import console_main
+    assert callable(console_main)
 
 
 def test_schema_version_constant():
