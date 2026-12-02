@@ -29,6 +29,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 markers = [
     "live: needs a running local Ollama (skipped unless TRACE_REGRESS_LIVE=1)",
 ]
