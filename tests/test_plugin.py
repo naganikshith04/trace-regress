@@ -18,7 +18,7 @@ def test_weather(trace_regress):
 
 
 def _args(db):
-    return ["--tr-db", str(db), "--tr-model", "fake", "-p", "trace_regress.plugin",
+    return ["--tr-db", str(db), "--tr-model", "fake",
             "-p", "no:cacheprovider"]
 
 
